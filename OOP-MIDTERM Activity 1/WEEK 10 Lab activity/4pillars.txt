@@ -1,0 +1,18 @@
+WHERE EACH PILLAR APPEARS
+
+Abstraction
+- Account.java: "public abstract class Account", abstract calculateWithdrawalFee() and getAccountType().
+- BankingApp.main() only calls deposit(), withdraw(), getBalance(), getAccountType() on Account;
+  no balance arithmetic in the menu.
+
+Inheritance
+- SavingsAccount.java and CheckingAccount.java: "extends Account", constructors call super(...),
+  and they reuse Account's accountNumber, balance, deposit() and withdraw().
+
+Polymorphism
+- BankingApp.main(): "Account selectedAccount = savingsAccount;" then switched to checkingAccount (case "4").
+- Account.withdraw() calls calculateWithdrawalFee(), which runs the Savings (0) or Checking (10) version.
+  The same selectedAccount.withdraw(amt) call gives a P0 or P10 fee.
+
+Encapsulation
+- Account fields accountNumber and balance are private; only getters are exposed.
